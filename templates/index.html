@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaMath - Water Tank Optimizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>💧 AquaMath</h2>
+        <span>Smart Water Tank Optimizer</span>
+    </nav>
+
+    <section class="hero">
+        <h1>Smart Water Tank Filling System</h1>
+        <p>Calculate combined water filling time using reciprocal equations.</p>
+    </section>
+
+    <main class="container">
+        <section class="card">
+            <h2>Enter Tank Details</h2>
+            <p class="muted">Enter how long each pipe takes to fill the tank alone.</p>
+
+            <form method="POST">
+                <label for="pipe_a">Pipe A Filling Time (Hours)</label>
+                <input id="pipe_a" type="number" name="pipe_a" min="0.01"
+                       step="any" placeholder="Example: 4" required>
+
+                <label for="pipe_b">Pipe B Filling Time (Hours)</label>
+                <input id="pipe_b" type="number" name="pipe_b" min="0.01"
+                       step="any" placeholder="Example: 6" required>
+
+                <label for="capacity">Tank Capacity (Litres)</label>
+                <input id="capacity" type="number" name="capacity" min="0.01"
+                       step="any" placeholder="Example: 1000" required>
+
+                <button type="submit">Calculate Filling Time</button>
+            </form>
+        </section>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+        <section class="results">
+            <h2>Calculation Results</h2>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <p>Combined Filling Time</p>
+                    <h2>{{ result.hours }}h {{ result.minutes }}m</h2>
+                </div>
+                <div class="result-card">
+                    <p>Tank Capacity</p>
+                    <h2>{{ result.capacity }} L</h2>
+                </div>
+                <div class="result-card">
+                    <p>Combined Filling Rate</p>
+                    <h2>{{ result.rate }}% / hour</h2>
+                </div>
+            </div>
+
+            <h2>Reciprocal Equation</h2>
+            <div class="formula">
+                1 / T = 1 / Pipe A + 1 / Pipe B
+                <br><br>
+                Combined Filling Time = {{ result.time }} Hours
+            </div>
+
+            <h2>Filling Analysis Table</h2>
+            <div class="table-container">{{ table | safe }}</div>
+
+            <h2>Tank Filling Progress Graph</h2>
+            <img class="chart"
+                 src="{{ url_for('static', filename='progress.png') }}?v={{ result.time }}"
+                 alt="Water tank filling progress graph">
+        </section>
+        {% endif %}
+    </main>
+
+    <footer>AquaMath | Reciprocal Equations in Real Life</footer>
+</body>
+</html>
